@@ -40,6 +40,24 @@ if ($method === 'GET' && empty($path)) {
     echo json_encode($stmt->fetchAll());
 } 
 
+elseif ($method === 'POST' && count($path) === 1 && $path[0] === 'login') {
+    // Login de administrador
+    $data = json_decode(file_get_contents('php://input'), true);
+    $username = $data['username'] ?? '';
+    $password = $data['password'] ?? '';
+
+    $stmt = $pdo->prepare("SELECT * FROM users WHERE username = ? AND password = ?");
+    $stmt->execute([$username, $password]);
+    $user = $stmt->fetch();
+
+    if ($user) {
+        echo json_encode(['success' => true, 'message' => 'Login exitoso']);
+    } else {
+        http_response_code(401);
+        echo json_encode(['success' => false, 'message' => 'Credenciales incorrectas']);
+    }
+}
+
 elseif ($method === 'POST' && empty($path)) {
     // Agregar un regalo (Admin)
     $name = $_POST['name'] ?? '';
