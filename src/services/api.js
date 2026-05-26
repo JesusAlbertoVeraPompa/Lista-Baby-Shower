@@ -1,14 +1,14 @@
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'api'; // En producción esto será relativo al dominio
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'api'; 
 
 export const giftService = {
   async getAllGifts() {
-    const response = await fetch(`${API_BASE_URL}/`);
+    const response = await fetch(`${API_BASE_URL}/index.php`);
     if (!response.ok) throw new Error('Failed to fetch gifts');
     return response.json();
   },
 
   async addGift(giftData) {
-    const response = await fetch(`${API_BASE_URL}/`, {
+    const response = await fetch(`${API_BASE_URL}/index.php`, {
       method: 'POST',
       body: giftData,
     });
@@ -17,7 +17,7 @@ export const giftService = {
   },
 
   async reserveGift(giftId, userName) {
-    const response = await fetch(`${API_BASE_URL}/${giftId}/reserve`, {
+    const response = await fetch(`${API_BASE_URL}/index.php/${giftId}/reserve`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ userName }),
@@ -27,7 +27,7 @@ export const giftService = {
   },
 
   async deleteGift(giftId) {
-    const response = await fetch(`${API_BASE_URL}/${giftId}`, {
+    const response = await fetch(`${API_BASE_URL}/index.php/${giftId}`, {
       method: 'DELETE',
     });
     if (!response.ok) throw new Error('Failed to delete gift');

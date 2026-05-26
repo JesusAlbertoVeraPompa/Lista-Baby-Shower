@@ -10,10 +10,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 }
 
 // Configuración de la base de datos
-$host = 'localhost';
+$host = '198.12.233.64';
 $db   = 'babyshower_db';
-$user = 'root'; // Cambia esto por tu usuario de DB
-$pass = '';     // Cambia esto por tu contraseña de DB
+$user = 'admin-babyshower_db'; // Cambia esto por tu usuario de DB
+$pass = '3&SqJ029FkO3?R=-';     // Cambia esto por tu contraseña de DB
 $charset = 'utf8mb4';
 
 $dsn = "mysql:host=$host;dbname=$db;charset=$charset";

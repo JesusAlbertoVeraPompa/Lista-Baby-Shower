@@ -78,9 +78,9 @@ const AdminView = () => {
       <div className="gift-grid">
         {gifts.map(gift => (
           <div key={gift.id} className="gift-card">
-            {gift.imageUrl && <img src={gift.imageUrl} alt={gift.name} className="gift-image" />}
+            {gift.image_url && <img src={gift.image_url} alt={gift.name} className="gift-image" />}
             <h3>{gift.name}</h3>
-            <p>{gift.reservedBy ? `Reservado por: ${gift.reservedBy}` : 'Disponible'}</p>
+            <p>{gift.reserved_by ? `Reservado por: ${gift.reserved_by}` : 'Disponible'}</p>
             <button onClick={() => handleDelete(gift.id)} style={{backgroundColor: '#ff5252', color: 'white'}}>
               Eliminar
             </button>
